@@ -1,0 +1,254 @@
+@import url(base.css);
+body{
+    min-height: 100vh;
+    display: block;
+    background-color: #f6f6f6;
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 0.5rem;
+}
+.form-side{
+    width: 470px;
+    background-color: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+/* .form-container{
+    height: 100%;
+    width: 50%;
+    background-image: url(../page/pexels-tima-miroshnichenko-7567551.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+} */
+.multi-step-form{
+    width: 100%;
+    height: 100%;
+    animation: identifier 500ms ease;
+}
+.form-side h1{
+    text-align: center;
+    height: 63px;
+}
+.form-step-personal,.form-step-account{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.8rem;
+    padding-right: 3rem;
+}
+.register-confirmation{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.register-confirmation ul{
+    width: 80%;
+    margin-top: 1rem;
+    list-style-type: none;
+    background-color: #f6f9fc;
+    border: 1px solid #dce3ea;
+    padding: 1rem 1.2rem 0 0;
+    border-radius: 8px;
+}
+.register-confirmation ul li{
+    margin-bottom: 1rem;
+    font-family: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+.register-confirmation ul li span{
+    margin-right: 0.5rem;
+    font-size: 16px;
+}
+.register-confirmation ul li svg{
+    margin: 0 0 0.2rem 0.5rem;
+}
+.form-step-account,.form-step-personal,.register-confirmation{
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    transform: translateY(30px);
+    transition: opacity 500ms ease , transform 500ms ease;
+}
+.active-step{
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+    transform: translateY(0);
+}
+
+.password-rules li{
+    font-size: 15px;
+    margin-bottom: 0.3rem;
+    position: relative;
+}
+.password-rules li::before{
+    content: '';
+    position: absolute;
+    right: -9%;
+    width: 20px;
+    height: 20px;
+    background-image: url(../img/error-svgrepo-com.svg);
+}
+.password-rules li.valid-rule::before{
+    background-image: url(../img/check-svgrepo-com.svg);
+}
+.password-rules{
+    margin-right: 2rem;
+    list-style-type: none;
+}
+.form-side form label{
+    font-size: 18px;
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+.form-side form .form-input-icon{
+    display: flex;
+    align-items: center;
+    width: 88%;
+    border: none;
+    height: 55px;
+    padding-left:0.4rem;
+    padding-right: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid  #fb8c00;
+    transition:box-shadow 0.25s ease;
+}
+.form-side form .form-input-icon input{
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000;
+}
+.form-side form .form-input-icon svg{
+    margin-left: 0.5rem;
+}
+.form-step-account .form-input-icon:not(:nth-child(2)){
+    padding-left: 0.2rem;
+    padding-right: 1rem;
+}
+.eye-toggle-icon{
+    display: flex;
+}
+.form-step-account .form-input-icon .icon-eye-closed{
+    display: none;
+}
+.form-steps{
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 130px;
+    padding: 0 1rem;
+}
+.form-steps span:not(.form-steps .step-line){
+    text-align: center;
+    padding: 0.6rem  1.2rem;
+    background-color: #ccc;
+    color: #fff;
+    border-radius: 50%;
+}
+.active{
+    background-color: #ff9800 !important;
+    transition: background-color var(--transition-medium-0-25s) ease 0.25s;
+}
+.form-steps .step-line{
+    width: 140px;
+    height: 4px;
+    background-color: #eee;
+}
+.text-form{
+    display: flex;
+    align-items: center;
+}
+.text-form p{
+    margin: 0.2rem 1rem 0 0;
+    color: red;
+    font-weight: bold;
+    display: none;
+}
+.form-steps .step-line::before{
+    content: '';
+    background-color: #ff9800;
+    width: 0;
+    height: 100%;
+    display: block;
+    transition: width var(--transition-medium-0-25s) ease;
+}
+.step-line.fill::before {
+    width: 100%;
+  }
+.step-buttons{
+    display: flex;
+    justify-content: center;
+}
+.btn-step-arrow{
+    background-color: #ff9800;
+    border: none;
+    width: 80%;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+    margin: 2rem 1rem 0 1rem;
+}
+.btn-step-arrow:hover{
+    background-color: #fb8c00;
+}
+.btn-step-arrow:disabled{
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+}
+.btn-step-arrow svg{
+    margin: 4px 4px 0 0;
+    transition: margin-right 0.25s ease , margin-left 0.25s ease;
+}
+.btn-step-arrow:hover svg{
+    margin-right: 0.7rem;
+}
+.btn-prev-step:hover svg{
+    margin-right: 0;
+
+    margin-left: 0.5rem;
+}
+.btn-step-arrow span{
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+}
+.btn-prev-step{
+    display: none;
+}
+.wrapper{
+    height: 4rem;
+    text-align: center;
+    font-size: 16px;
+    padding-top: 1.3rem;
+}
+.wrapper a{
+    text-decoration: none;
+    color: #FF6600;
+    font-weight: bold;
+}
+@keyframes identifier {
+    0%{
+        opacity: 0;
+        transform: translateY(30px);
+}
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

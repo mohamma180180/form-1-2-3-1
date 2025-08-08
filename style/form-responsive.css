@@ -1,0 +1,49 @@
+
+@media screen and (max-width:442px) {
+    .name-error{
+        font-size: 14px;
+    }
+}
+@media screen and (max-width:411px) {
+    .form-side h1{
+        font-size: 29px;
+    }
+    .form-side form label{
+        font-size: 17px;
+        white-space: nowrap;
+    }
+    .register-confirmation ul{
+        width: 95%;
+    }
+    .btn-step-arrow span{
+        font-size: 16px;
+    }
+    .wrapper{
+        font-size: 15px;
+    }
+}
+@media screen and (max-width:370px){
+    .password-rules li{
+        font-size: 14px;
+    }
+    .password-rules{
+        margin-right: 1.3rem;
+    }
+    .register-confirmation ul{
+        width: 100%;
+    }
+    .password-rules li::before{
+        width: 18px;
+        height: 18px;
+    }
+    .register-confirmation ul li{
+        font-size: 15px;
+        word-wrap: nowrap;
+    }
+    .register-confirmation ul li span{
+        font-size: 14.3px;
+    }
+    .form-side form .form-input-icon input{
+        font-size: 14px;
+    }
+}

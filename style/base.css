@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../font/Vazirmatn-Light.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Vikara';
+    src: url('../font/Vikara-Only.woff2') format('woff2');
+}
+body{
+    font-family: 'Vazirmatn';
+}
+input,button{
+    font-family: 'Vazirmatn';
+}
+:root{
+    /* Colors */
+--color-white: #fff;
+--color-black: #000;
+--color-gray-light: #f3f3f3;
+--color-gray-medium: #dcdcdc;
+--color-gray-dark: #727272;
+--color-orange: #ff5722;
+--color-orange-light: #f78117;
+--color-hover-gray: #f0f0f1;
+--color-category-bg: #fef6ef;
+--active-color-ff822a: #FF3D00;
+
+/* Sizes */
+--radius-normal: 8px;
+--full-size: 100%;
+
+  /* Transitions */
+  --transition-fast-0-15s: 0.15s;
+  --transition-medium-0-25s: 0.25s;
+}
